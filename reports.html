@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Recruitment Reports</h1>
+
+<div class="card">
+    <h2>Recruitment Data Report</h2>
+
+    <p>
+        Generate and download the recruitment data
+        containing candidate details, job titles,
+        application dates, and application statuses.
+    </p>
+
+    <a href="{{ url_for('download_report') }}">
+        <button type="button">Download Excel Report</button>
+    </a>
+</div>
+
+{% endblock %}

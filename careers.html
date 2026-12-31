@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Careers | Recruitment System{% endblock %}
+
+{% block content %}
+
+<section class="careers-header">
+    <h2>Explore Career Opportunities</h2>
+    <p>Find your next opportunity and apply for jobs that match your skills.</p>
+</section>
+
+<section class="careers-list">
+    {% if job_list %}
+        {% for job in job_list %}
+            <div class="form-container" style="margin-bottom: 20px;">
+                <h3>{{ job.job_title }}</h3>
+
+                <p><strong>Department:</strong> {{ job.department or 'Not specified' }}</p>
+                <p><strong>Location:</strong> {{ job.location or 'Not specified' }}</p>
+                <p><strong>Employment Type:</strong> {{ job.employment_type or 'Not specified' }}</p>
+                <p><strong>Experience:</strong> {{ job.experience_required or 'Fresher' }}</p>
+
+                <p><strong>Salary:</strong>
+                    {% if job.salary_min is not none %}
+                        ₹{{ job.salary_min }}
+                    {% else %}
+                        Not specified
+                    {% endif %}
+                    -
+                    {% if job.salary_max is not none %}
+                        ₹{{ job.salary_max }}
+                    {% else %}
+                        Not specified
+                    {% endif %}
+                </p>
+
+                <p><strong>Description:</strong></p>
+                <p>{{ job.job_description or 'No description provided.' }}</p>
+
+                <p><strong>Required Skills:</strong>
+                    {{ job.required_skills or 'Not specified' }}
+                </p>
+
+                <p><strong>Closing Date:</strong> {{ job.closing_date or 'Not specified' }}</p>
+                <a href="{{ url_for('apply_job', job_id=job.job_id) }}" class="btn btn-primary">
+    Apply Now
+</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No job openings are currently available. Please check again later.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

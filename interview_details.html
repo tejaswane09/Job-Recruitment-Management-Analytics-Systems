@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Interview Details</h2>
+
+    <div class="card">
+        <h3>{{ interview.full_name }}</h3>
+        <p><strong>Interview ID:</strong> {{ interview.interview_id }}</p>
+        <p><strong>Email:</strong> {{ interview.email }}</p>
+        <p><strong>Phone:</strong> {{ interview.phone }}</p>
+        <p><strong>Preferred Role:</strong> {{ interview.preferred_role or '-' }}</p>
+
+        <hr>
+
+        <h3>Job Information</h3>
+        <p><strong>Job Title:</strong> {{ interview.job_title }}</p>
+        <p><strong>Application ID:</strong> {{ interview.application_id }}</p>
+
+        <hr>
+
+        <h3>Interview Information</h3>
+        <p><strong>Date:</strong> {{ interview.interview_date }}</p>
+        <p><strong>Time:</strong> {{ interview.interview_time or 'Not specified' }}</p>
+        <p><strong>Type:</strong> {{ interview.interview_type }}</p>
+        <p><strong>Round:</strong> {{ interview.interview_round or '-' }}</p>
+        <p><strong>Interviewer:</strong> {{ interview.interviewer or '-' }}</p>
+
+        <hr>
+
+        <h3>Interview Progress</h3>
+        <p><strong>Progress:</strong> {{ interview.progress_status }}</p>
+        <p><strong>Result:</strong> {{ interview.result }}</p>
+        <p><strong>Feedback:</strong> {{ interview.feedback or 'No feedback added yet.' }}</p>
+
+<hr>
+
+<h3>HR Update Interview Result</h3>
+
+<form method="POST">
+
+    <label>Interview Result</label>
+
+    <select name="result" required>
+        <option value="Pending"
+            {% if interview.result == 'Pending' %}selected{% endif %}>
+            Pending
+        </option>
+
+        <option value="Passed"
+            {% if interview.result == 'Passed' %}selected{% endif %}>
+            Passed
+        </option>
+
+        <option value="Failed"
+            {% if interview.result == 'Failed' %}selected{% endif %}>
+            Failed
+        </option>
+
+        <option value="Rescheduled"
+            {% if interview.result == 'Rescheduled' %}selected{% endif %}>
+            Rescheduled
+        </option>
+
+        <option value="Cancelled"
+            {% if interview.result == 'Cancelled' %}selected{% endif %}>
+            Cancelled
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>HR Feedback</label>
+
+    <textarea name="feedback" rows="4"
+        placeholder="Enter interview feedback">{{ interview.feedback or '' }}</textarea>
+
+    <br><br>
+
+    <button type="submit">Update Interview</button>
+
+</form>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('interviews') }}" class="btn btn-primary">
+        Back to Interviews
+    </a>
+</div>
+
+{% endblock %}

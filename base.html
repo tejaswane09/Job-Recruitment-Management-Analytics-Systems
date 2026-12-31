@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>{% block title %}Job Recruitment Management &amp; Analytics System{% endblock %}</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-title" href="{{ url_for('home') }}">
+                Job Recruitment Management &amp; Analytics System
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                <a class="nav-link {% if request.endpoint == 'jobs' %}active{% endif %}" href="{{ url_for('jobs') }}">Jobs</a>
+                <a class="nav-link {% if request.endpoint == 'careers' %}active{% endif %}" href="{{ url_for('careers') }}">Careers</a>
+                <a class="nav-link {% if request.endpoint == 'candidates' %}active{% endif %}" href="{{ url_for('candidates') }}">Candidates</a>
+                <a class="nav-link {% if request.endpoint == 'applications' %}active{% endif %}" href="{{ url_for('applications') }}">Applications</a>
+                <a class="nav-link {% if request.endpoint == 'interviews' %}active{% endif %}" href="{{ url_for('interviews') }}">Interviews</a>
+                <a class="nav-link {% if request.endpoint == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}">Analytics</a>
+                <a class="nav-link {% if request.endpoint == 'reports' or request.endpoint == 'download_report' %}active{% endif %}" href="{{ url_for('reports') }}">Reports</a>
+                <a class="nav-link {% if request.endpoint == 'chatbot' %}active{% endif %}" href="{{ url_for('chatbot') }}">AI Assistant</a>
+                <form method="POST" action="{{ url_for('logout') }}">
+    <button type="submit" class="btn btn-primary">
+        Logout
+    </button>
+</form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <span>Job Recruitment Management &amp; Analytics System</span>
+        <span>Recruitment tracking and data-driven insights</span>
+    </footer>
+</body>
+</html>

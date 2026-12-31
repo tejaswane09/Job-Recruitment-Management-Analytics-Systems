@@ -1,0 +1,261 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Recruitment Analytics</h1>
+
+<!-- Recruitment Performance Metrics -->
+<h2>Recruitment Performance Metrics</h2>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Applications</h3>
+        <h2>{{ total_applications }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Selected Candidates</h3>
+        <h2>{{ selected_candidates }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Rejected Applications</h3>
+        <h2>{{ rejected_applications }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Selection Rate</h3>
+        <h2>{{ selection_rate }}%</h2>
+    </div>
+
+<!-- Interview Performance Metric Cards -->
+<div class="row mt-4">
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h6>Total Interviews</h6>
+            <h3>{{ total_interviews }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h6>Passed Interviews</h6>
+            <h3>{{ passed_interviews }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h6>Failed Interviews</h6>
+            <h3>{{ failed_interviews }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow-sm p-3">
+            <h6>Pending Interviews</h6>
+            <h3>{{ pending_interviews }}</h3>
+        </div>
+    </div>
+</div>
+
+
+</div>
+
+<hr>
+
+<!-- Application Status Analysis -->
+<h2>Application Status Distribution</h2>
+
+<img
+    src="{{ url_for('static', filename='charts/application_status.png') }}"
+    alt="Application Status Chart"
+    style="width: 80%; max-width: 800px;"
+>
+
+<h2>Application Status Details</h2>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Status</th>
+            <th>Total Applications</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in data %}
+        <tr>
+            <td>{{ item.status }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<!-- Job-wise Application Analysis -->
+<h2>Job-wise Application Analysis</h2>
+
+<div class="card p-3 mt-3">
+
+    <h5>Applications by Job Title</h5>
+
+    <img
+        src="{{ url_for('static', filename='charts/job_applications.png') }}"
+        class="img-fluid"
+        alt="Job-wise Application Chart"
+    >
+
+</div>
+
+<div class="card p-3 mt-3">
+
+    <h5>Job-wise Application Details</h5>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Total Applications</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for job in job_data %}
+            <tr>
+                <td>{{ job.job_title }}</td>
+                <td>{{ job.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+<hr>
+
+<!-- Interview Analysis -->
+<h2>Interview Analysis</h2>
+
+<div class="card p-3 mt-3">
+
+    <h5>Interview Results Distribution</h5>
+
+    <img
+        src="{{ url_for('static', filename='charts/interview_results.png') }}"
+        class="img-fluid"
+        alt="Interview Results Chart"
+    >
+
+</div>
+
+<div class="card p-3 mt-3">
+
+    <h5>Interview Results Details</h5>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Interview Result</th>
+                <th>Total Interviews</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for interview in interview_data %}
+            <tr>
+                <td>{{ interview.result }}</td>
+                <td>{{ interview.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- Candidate Experience Analysis -->
+<div class="card shadow-sm mt-4 p-3">
+    <h4>Candidate Experience Analysis</h4>
+
+    <div class="text-center mt-3">
+        <img
+            src="{{ url_for('static', filename='charts/candidate_experience.png') }}"
+            class="img-fluid"
+            alt="Candidate Experience Analysis Chart"
+        >
+    </div>
+
+    <h5 class="mt-4">Experience Level Details</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Experience Level</th>
+                    <th>Total Candidates</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in experience_data %}
+                <tr>
+                    <td>{{ item.experience_level }}</td>
+                    <td>{{ item.total }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No candidate experience data available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Department-Wise Recruitment Analysis -->
+<div class="card shadow-sm mt-4 p-3">
+    <h4>Department-Wise Recruitment Analysis</h4>
+
+    <div class="text-center mt-3">
+        <img
+            src="{{ url_for('static', filename='charts/department_analysis.png') }}"
+            class="img-fluid"
+            alt="Department Analysis Chart"
+        >
+    </div>
+
+    <h5 class="mt-4">Department Details</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Total Applications</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in department_data %}
+                <tr>
+                    <td>{{ item.department or "Not Specified" }}</td>
+                    <td>{{ item.total }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="2">No department data available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

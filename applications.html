@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Application Management</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="form-container">
+    <h3>Register New Application</h3>
+
+    {% if candidate_list and job_list %}
+    <form method="POST" action="{{ url_for('applications') }}">
+
+        <label>Candidate *</label>
+        <select name="candidate_id" required>
+            <option value="">Select Candidate</option>
+            {% for candidate in candidate_list %}
+            <option value="{{ candidate.candidate_id }}">
+                {{ candidate.full_name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Job *</label>
+        <select name="job_id" required>
+            <option value="">Select Job</option>
+            {% for job in job_list %}
+            <option value="{{ job.job_id }}">
+                {{ job.job_title }} ({{ job.status }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Application Date *</label>
+        <input type="date" name="application_date" required>
+
+        <label>Source</label>
+        <input type="text" name="source" maxlength="100"
+               placeholder="e.g. LinkedIn, Referral">
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Applied">Applied</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Interview">Interview</option>
+            <option value="Selected">Selected</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Hired">Hired</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="3"></textarea>
+
+        <button type="submit">Register Application</button>
+    </form>
+    {% else %}
+        <p>Add at least one candidate and one job before registering an application.</p>
+        <p>
+            <a href="{{ url_for('candidates') }}">Manage Candidates</a> |
+            <a href="{{ url_for('jobs') }}">Manage Jobs</a>
+        </p>
+    {% endif %}
+</section>
+
+<section class="table-container">
+    <h3>Registered Applications</h3>
+
+    {% if application_list %}
+    <table class="jobs-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Job Title</th>
+                <th>Application Date</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for application in application_list %}
+            <tr>
+                <td>{{ application.application_id }}</td>
+                <td>{{ application.full_name }}</td>
+                <td>{{ application.job_title }}</td>
+                <td>{{ application.application_date }}</td>
+                <td>{{ application.source or '-' }}</td>
+                <td>{{ application.status }}</td>
+                <td>{{ application.notes or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No applications registered yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Candidate Management</h2>
+<p>Register candidates, maintain their professional details, and manage their resumes.</p>
+
+<section class="form-container">
+    <h3>Add New Candidate</h3>
+    <form method="POST" action="{{ url_for('candidates') }}" enctype="multipart/form-data">
+        <label>Full Name *</label>
+        <input type="text" name="full_name" maxlength="150" required>
+
+        <label>Email *</label>
+        <input type="email" name="email" maxlength="150" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" maxlength="20">
+
+        <label>Location</label>
+        <input type="text" name="location" maxlength="150">
+
+        <label>Education</label>
+        <input type="text" name="education" maxlength="200">
+
+        <label>Preferred Job Role / Interested Area</label>
+        <input
+            type="text"
+            name="preferred_role"
+            maxlength="150"
+            placeholder="e.g. Data Analyst, Python Developer, AI Engineer"
+>
+
+        <label>Skills</label>
+        <textarea name="skills" rows="3"></textarea>
+
+        <label>Experience (years)</label>
+        <input type="number" name="experience_years" min="0" max="999.9" step="0.1" value="0">
+
+        <label>Resume (PDF or DOCX, max 5 MB)</label>
+        <input type="file" name="resume" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+
+        <button type="submit">Add Candidate</button>
+    </form>
+</section>
+
+<section class="table-container">
+    <h3>Registered Candidates</h3>
+    {% if candidate_list %}
+        <table class="jobs-table">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Email</th><th>Phone</th>
+                    <th>Location</th><th>Education</th>
+                    <th>Interested Area</th><th>Skills</th>
+                    <th>Experience</th><th>Resume</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidate_list %}
+                    <tr>
+                        <td>{{ candidate.candidate_id }}</td>
+                        <td>{{ candidate.full_name }}</td>
+                        <td>{{ candidate.email }}</td>
+                        <td>{{ candidate.phone or '-' }}</td>
+                        <td>{{ candidate.location or '-' }}</td>
+                        <td>{{ candidate.education or '-' }}</td>
+                        <td>{{ candidate.preferred_role or '-' }}</td>
+                        <td>{{ candidate.skills or '-' }}</td>
+                        <td>{{ candidate.experience_years }}</td>
+                        <td>
+                            {% if candidate.resume_path %}
+                                <a href="{{ url_for('candidate_resume', candidate_id=candidate.candidate_id, action='view') }}" target="_blank" rel="noopener">View</a>
+                                |
+                                <a href="{{ url_for('candidate_resume', candidate_id=candidate.candidate_id, action='download') }}">Download</a>
+                            {% else %}
+                                <span>Not uploaded</span>
+                            {% endif %}
+                            <form action="{{ url_for('upload_candidate_resume', candidate_id=candidate.candidate_id) }}" method="POST" enctype="multipart/form-data" style="display:block; margin-top:8px;">
+                                <input type="file" name="resume" accept=".pdf,.docx" required aria-label="Choose resume for {{ candidate.full_name }}">
+                                <button type="submit">{{ 'Replace' if candidate.resume_path else 'Upload' }}</button>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('edit_candidate', candidate_id=candidate.candidate_id) }}">Edit</a>
+                            <form action="{{ url_for('delete_candidate', candidate_id=candidate.candidate_id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this candidate?');">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No candidates found. Add your first candidate above.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Apply for Job{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Apply for {{ job.job_title }}</h2>
+
+    <p><strong>Department:</strong> {{ job.department or 'Not specified' }}</p>
+    <p><strong>Location:</strong> {{ job.location or 'Not specified' }}</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Full Name *</label>
+        <input type="text" name="full_name" required>
+
+        <label>Email Address *</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone">
+
+        <label>Location</label>
+        <input type="text" name="location">
+
+        <label>Education</label>
+        <input type="text" name="education">
+
+        <label>Preferred Role</label>
+        <input type="text" name="preferred_role">
+
+        <label>Skills</label>
+        <textarea name="skills"></textarea>
+
+        <label>Experience (Years)</label>
+        <input type="number" name="experience_years"
+               min="0" max="999" step="0.1" value="0">
+
+        <label>Upload Resume (PDF/DOCX)</label>
+        <input type="file" name="resume" accept=".pdf,.docx">
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

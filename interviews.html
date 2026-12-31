@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Interview Management</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="form-container">
+    <h3>Schedule New Interview</h3>
+
+    {% if application_list %}
+    <form method="POST" action="{{ url_for('interviews') }}">
+
+        <label>Application *</label>
+        <select name="application_id" required>
+            <option value="">Select Application</option>
+            {% for application in application_list %}
+            <option value="{{ application.application_id }}">
+                #{{ application.application_id }} -
+                {{ application.full_name }} -
+                {{ application.job_title }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Interview Date *</label>
+        <input type="date" name="interview_date" required>
+
+        <label>Interview Time</label>
+        <input type="time" name="interview_time">
+
+        <label>Interview Type</label>
+        <select name="interview_type">
+            <option value="Online">Online</option>
+            <option value="In-Person">In-Person</option>
+            <option value="Phone">Phone</option>
+        </select>
+
+        <label>Interview Round</label>
+        <input type="text" name="interview_round"
+               maxlength="100"
+               placeholder="e.g. Technical Round">
+
+        <label>Interviewer</label>
+        <input type="text" name="interviewer"
+               maxlength="150"
+               placeholder="Interviewer name">
+
+        <label>Result</label>
+        <select name="result">
+            <option value="Pending">Pending</option>
+            <option value="Passed">Passed</option>
+            <option value="Failed">Failed</option>
+            <option value="Rescheduled">Rescheduled</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <label>Feedback</label>
+        <textarea name="feedback" rows="3"
+                  placeholder="Interview feedback"></textarea>
+
+        <button type="submit">Schedule Interview</button>
+    </form>
+    {% else %}
+        <p>No applications are available. Register an application first.</p>
+        <p>
+            <a href="{{ url_for('applications') }}">
+                Go to Application Management
+            </a>
+        </p>
+    {% endif %}
+</section>
+
+<section class="table-container">
+    <h3>Scheduled Interviews</h3>
+
+    {% if interview_list %}
+    <table class="jobs-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Candidate</th>
+                <th>Job Title</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Round</th>
+                <th>Interviewer</th>
+                <th>Result</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for interview in interview_list %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('interview_details', interview_id=interview.interview_id) }}">
+                       {{ interview.interview_id }}
+                    </a>
+               </td>
+                <td>{{ interview.full_name }}</td>
+                <td>{{ interview.job_title }}</td>
+                <td>{{ interview.interview_date }}</td>
+                <td>{{ interview.interview_time or '-' }}</td>
+                <td>{{ interview.interview_type or '-' }}</td>
+                <td>{{ interview.interview_round or '-' }}</td>
+                <td>{{ interview.interviewer or '-' }}</td>
+                <td>{{ interview.result or '-' }}</td>
+                <td>{{ interview.feedback or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No interviews scheduled yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
